@@ -140,3 +140,13 @@
   pointer-events: none;
   transition: width 80ms linear;
 }
+
+/* ==========================================================================
+   Masthead nav: slightly tighter link spacing on phones
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  .greedy-nav .visible-links a {
+    margin: 0 0.75rem;
+  }
+}
