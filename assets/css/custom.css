@@ -30,12 +30,10 @@
 
 .icon-storygraph {
   display: inline-block;
-  width: 1.25em;
+  width: 1em;
   height: 1em;
   vertical-align: -0.125em;
-  background-color: currentColor;
-  -webkit-mask: url("/assets/img/storygraph-icon.svg") center / contain no-repeat;
-  mask: url("/assets/img/storygraph-icon.svg") center / contain no-repeat;
+  background: url("/assets/img/storygraph-icon.svg") center / contain no-repeat;
 }
 
 .author__urls .fa-strava {
