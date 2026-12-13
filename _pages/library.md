@@ -5,7 +5,7 @@ permalink: /library/
 author_profile: false
 ---
 
-ML & AI papers I've read: the abstract, what I learnt, and how the topics connect. Full books and non-fiction live on [StoryGraph](https://app.thestorygraph.com/profile/sriramreads){:target="_blank"}.
+Memorable machine learning and AI research papers I've read, along with their abstracts and the main lessons I learned. Full books and non-fiction live on [StoryGraph](https://app.thestorygraph.com/profile/sriramreads){:target="_blank"}.
 
 <a class="btn btn--primary btn--small" href="https://github.com/sri-ram-swaminathan/sri-ram-swaminathan.github.io/issues/new?template=add-paper.yml">+ Add paper</a>
 
