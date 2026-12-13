@@ -12,8 +12,7 @@
       "agents",
       "harness-optimization",
       "fine-tuning",
-      "legal-ai",
-      "blog-post"
+      "legal-ai"
     ],
     "rating": null,
     "read": "2026-12-13"
@@ -31,8 +30,7 @@
       "task-decomposition",
       "agents",
       "long-horizon",
-      "reinforcement-learning",
-      "blog-post"
+      "reinforcement-learning"
     ],
     "rating": null,
     "read": "2026-12-13"
