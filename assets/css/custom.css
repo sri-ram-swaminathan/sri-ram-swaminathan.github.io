@@ -23,3 +23,21 @@
     margin: 0 0.75rem;
   }
 }
+
+/* ==========================================================================
+   Custom follow-link icons
+   ========================================================================== */
+
+.icon-storygraph {
+  display: inline-block;
+  width: 1.25em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask: url("/assets/img/storygraph-icon.svg") center / contain no-repeat;
+  mask: url("/assets/img/storygraph-icon.svg") center / contain no-repeat;
+}
+
+.author__urls .fa-strava {
+  color: #fc4c02;
+}
