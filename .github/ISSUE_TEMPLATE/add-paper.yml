@@ -1,0 +1,42 @@
+name: Add paper
+description: Add a paper to the library
+title: "[Paper] "
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: arXiv links auto-fill title, authors, year and abstract
+      placeholder: https://arxiv.org/abs/2301.08243
+    validations:
+      required: true
+  - type: textarea
+    id: learnings
+    attributes:
+      label: What I learnt
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      placeholder: world-models, uq, physics-informed
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Rating
+      options: ["5", "4", "3", "2", "1"]
+  - type: input
+    id: date
+    attributes:
+      label: Date read
+      description: DD-MM-YYYY. Leave empty for today
+      placeholder: 13-12-2026
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Only needed for non-arXiv links
+  - type: textarea
+    id: abstract
+    attributes:
+      label: Abstract
+      description: Only needed for non-arXiv links

@@ -1,0 +1,40 @@
+[
+  {
+    "id": 2,
+    "title": "Don't Train the Model, Evolve the Harness",
+    "authors": "Niklaus",
+    "year": 2026,
+    "url": "https://huggingface.co/spaces/joelniklaus/harness-optimization",
+    "abstract": "An automated search keeps the language model frozen and iteratively rewrites the agent harness, the scaffolding around the model, instead of fine-tuning weights. On Harvey's Legal Agent Benchmark (LAB) this raises the score by about 20 points.",
+    "learnings": "Iteratively using frozen LMs to improve the harness on specific tasks beats fine-tuning model weights for those tasks.\nThe highest gains come from adhering to task structure!",
+    "tags": [
+      "llms",
+      "agents",
+      "harness-optimization",
+      "fine-tuning",
+      "legal-ai",
+      "blog-post"
+    ],
+    "rating": null,
+    "read": "2026-12-13"
+  },
+  {
+    "id": 1,
+    "title": "The Mismanaged Geniuses Hypothesis",
+    "authors": "Zhang, Li, Khattab",
+    "year": 2026,
+    "url": "https://alexzhang13.github.io/blog/2026/mgh/",
+    "abstract": "Frontier LMs are underused, not weak. Single calls direct them poorly, and their long-horizon failures stem mostly from brittle, human-engineered systems that manage them. The authors hypothesise that the next capability gains will come from training models to decompose tasks themselves, which first requires defining the space of decompositions a model can express. Supporting evidence: a small model trained with RL on a simpler long-context task learned a decomposition that later solved a harder version.",
+    "learnings": "How can LMs that are good at tasks difficult for humans fail at tasks easy for humans? Is it the LM's ability, or how we use it?\nTask decomposition strategies, and a hypothesis for generally useful AI.",
+    "tags": [
+      "llms",
+      "task-decomposition",
+      "agents",
+      "long-horizon",
+      "reinforcement-learning",
+      "blog-post"
+    ],
+    "rating": null,
+    "read": "2026-12-13"
+  }
+]
