@@ -19,11 +19,6 @@ body:
     attributes:
       label: Tags
       placeholder: world-models, uq, physics-informed
-  - type: dropdown
-    id: rating
-    attributes:
-      label: Rating
-      options: ["5", "4", "3", "2", "1"]
   - type: input
     id: date
     attributes:

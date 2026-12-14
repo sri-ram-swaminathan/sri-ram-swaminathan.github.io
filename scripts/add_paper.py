@@ -54,7 +54,6 @@ paper = {
     "abstract": f.get("abstract") or meta.get("abstract", ""),
     "learnings": f.get("what i learnt", ""),
     "tags": [t.strip().lower() for t in f.get("tags", "").split(",") if t.strip()],
-    "rating": int(f["rating"]) if f.get("rating", "").isdigit() else None,
     "read": read_date(f.get("date read", "")),
 }
 

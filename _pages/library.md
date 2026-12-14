@@ -34,7 +34,6 @@ Memorable machine learning and AI research papers I've read, along with their ab
   <input id="lib-q" type="search" placeholder="Search titles, abstracts, notes…">
   <select id="lib-sort">
     <option value="read">Date read</option>
-    <option value="rating">Rating</option>
     <option value="year">Year</option>
   </select>
 </div>
@@ -57,7 +56,7 @@ Memorable machine learning and AI research papers I've read, along with their ab
   const state = { q: "", sort: "read", tags: new Set(), shown: new Set() };
   function render() {
     const q = state.q.toLowerCase();
-    const key = { read: p => p.read || "", rating: p => p.rating || 0, year: p => p.year || 0 }[state.sort];
+    const key = { read: p => p.read || "", year: p => p.year || 0 }[state.sort];
     const list = papers.filter(p =>
       [...state.tags].every(t => p.tags.includes(t)) &&
       (!q || [p.title, p.authors, p.abstract, p.learnings, p.tags.join(" ")].join(" ").toLowerCase().includes(q))
@@ -72,7 +71,7 @@ Memorable machine learning and AI research papers I've read, along with their ab
           <div class="lib-date">${dmy(p.read)}</div>
           <div>
             <div class="lib-title">${esc(p.title)}</div>
-            <div class="lib-meta">${esc(p.authors)}${p.year ? " · " + p.year : ""}${p.rating ? " · " + "★".repeat(p.rating) : ""}</div>
+            <div class="lib-meta">${esc(p.authors)}${p.year ? " · " + p.year : ""}</div>
             <div class="lib-meta">${p.tags.map(t => "#" + esc(t)).join(" ")}</div>
           </div>
         </summary>
