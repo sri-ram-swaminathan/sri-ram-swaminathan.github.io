@@ -27,7 +27,7 @@ Memorable machine learning and AI research papers I've read, along with their ab
   .lib-body h4 { margin:.75em 0 .25em; font-size:.75em; text-transform:uppercase; letter-spacing:.05em; color:#7a8288; }
   .lib-body p { margin:0; white-space:pre-wrap; }
   @media (max-width:600px) { .lib-item summary { grid-template-columns:1fr; } .lib-body { margin-left:0; } }
-  #lib-graph { border:1px solid #f2f3f3; border-radius:4px; height:420px; overflow:hidden; }
+  #lib-graph { border:1px solid #f2f3f3; border-radius:4px; height:520px; overflow:hidden; }
 </style>
 
 <div class="lib-controls">
@@ -99,7 +99,8 @@ Memorable machine learning and AI research papers I've read, along with their ab
   ];
   const links = papers.flatMap(p => p.tags.map(t => ({ source: "p" + p.id, target: "t" + t })));
   const on = n => n.type === "paper" ? state.shown.has(n.pid) : papers.some(p => state.shown.has(p.id) && p.tags.includes(n.tag));
-  let fitted = false;
+  let fitted = false, hover = null;
+  const near = n => hover && (n === hover || links.some(l => (l.source.id ?? l.source) === hover.id && (l.target.id ?? l.target) === n.id || (l.target.id ?? l.target) === hover.id && (l.source.id ?? l.source) === n.id));
   const graph = ForceGraph()(el)
     .width(el.clientWidth).height(el.clientHeight)
     .backgroundColor("rgba(0,0,0,0)")
@@ -108,12 +109,13 @@ Memorable machine learning and AI research papers I've read, along with their ab
     .cooldownTicks(120)
     .linkColor(() => faint)
     .nodeLabel(n => n.type === "paper" ? n.label : "")
+    .onNodeHover(n => { hover = n; el.style.cursor = n ? "pointer" : ""; })
     .nodeCanvasObject((n, ctx, s) => {
       const r = n.type === "paper" ? 5 : 2.5 + Math.min(n.deg, 6);
       ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
       ctx.fillStyle = !on(n) ? faint : n.type === "paper" ? ink : accent;
       ctx.fill();
-      if (n.type === "tag" || s > 1.6) {
+      if (near(n) || (n.type === "tag" ? n.deg >= 2 || s > 2.2 : s > 2.2)) {
         const text = n.label.length > 32 ? n.label.slice(0, 30) + "…" : n.label;
         ctx.font = `${11 / s}px sans-serif`;
         ctx.textAlign = "center";
@@ -128,8 +130,8 @@ Memorable machine learning and AI research papers I've read, along with their ab
       d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" });
     })
     .onEngineStop(() => { if (!fitted) { fitted = true; graph.zoomToFit(400, 40); } });
-  graph.d3Force("charge").strength(-160);
-  graph.d3Force("link").distance(60);
+  graph.d3Force("charge").strength(-450);
+  graph.d3Force("link").distance(70);
   addEventListener("resize", () => graph.width(el.clientWidth));
 })();
 </script>
