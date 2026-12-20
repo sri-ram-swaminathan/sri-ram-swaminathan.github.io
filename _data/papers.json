@@ -1,5 +1,121 @@
 [
   {
+    "id": 12,
+    "title": "Invariant Features for Global Crop Type Classification",
+    "authors": "Tong, Wang",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2509.03497",
+    "abstract": "Models for crop type mapping often fail when moved to another region. The authors build CropGlobe, a benchmark of about 300,000 samples from eight countries with increasingly hard transfer tests, and propose CropNet, a lightweight model that convolves jointly across spectral and temporal dimensions. It beats larger transformers and foundation-model approaches under geographic shift, with phenology-aware augmentations adding robustness.",
+    "learnings": "A simple idea works when paired with a strong hypothesis, a strong dataset and diverse benchmarks: here, a 2D convolution over spectral and temporal dimensions.\nDeep analysis of why the model works and where it fails matters as much as the result.\nAn inductive bias beats scale, outperforming large models with very few parameters.",
+    "tags": [
+      "crop-type-classification",
+      "remote-sensing",
+      "domain-generalization",
+      "inductive-bias",
+      "convolutional-networks",
+      "benchmarks",
+      "agriculture",
+      "time-series"
+    ],
+    "read": "2026-10-23"
+  },
+  {
+    "id": 11,
+    "title": "YieldSAT: A Multimodal Benchmark Dataset for High-Resolution Crop Yield Prediction",
+    "authors": "Miranda, Pathak, Helber, Bischke, Najjar, Mena, Sanchez, Pai, Arenas, Valdenegro-Toro, Charfuelan, Nuske, Dengel",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2604.00940",
+    "abstract": "A multimodal dataset for pixel-level crop yield regression: over 12 million yield samples at 10 m resolution from 2,173 fields across four countries, paired with multispectral satellite imagery and environmental data. Benchmarks several deep learning models and fusion methods, highlights strong distribution shifts in real-world ground truth, and reports gains from a domain-informed deep ensemble.",
+    "learnings": "Building a benchmark is hard: aligning modalities with different time steps and resolutions, then compressing and storing them accessibly.\nThorough dataset analysis, standard-benchmark testing and explanations of failure modes make a benchmark useful.",
+    "tags": [
+      "crop-yield",
+      "remote-sensing",
+      "datasets",
+      "benchmarks",
+      "multimodal",
+      "distribution-shift",
+      "deep-ensembles",
+      "agriculture"
+    ],
+    "read": "2026-10-14"
+  },
+  {
+    "id": 10,
+    "title": "Lightweight, Pre-trained Transformers for Remote Sensing Timeseries",
+    "authors": "Tseng, Cartuyvels, Zvonkov, Purohit, Rolnick, Kerner",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2304.14065",
+    "abstract": "Presto is a small transformer pretrained on remote sensing pixel time series that exploits temporal structure and multiple complementary sensors. It performs competitively with much larger models on a range of global tasks at a fraction of the compute, and can be finetuned or used as a feature extractor for simple downstream models.",
+    "learnings": "A small architecture trained with masking that mimics real missing observations can become a capable foundation model.\nTraining in a very compressed setting delivers that capability at a fraction of the cost.",
+    "tags": [
+      "remote-sensing",
+      "time-series",
+      "foundation-models",
+      "masked-pretraining",
+      "self-supervised-learning",
+      "efficiency",
+      "missing-data"
+    ],
+    "read": "2026-10-05"
+  },
+  {
+    "id": 9,
+    "title": "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels",
+    "authors": "Maes, Le Lidec, Scieur, LeCun, Balestriero",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2603.19312",
+    "abstract": "A joint-embedding predictive architecture that trains end-to-end from raw pixels without the instability of earlier methods. Two loss terms, next-embedding prediction and a Gaussian regulariser on latents, prevent representational collapse. About 15M parameters, trains on a single GPU in hours, plans much faster than foundation-model-based world models and stays competitive on control tasks.",
+    "learnings": "A proof of concept that LeCun's JEPA idea works in practice: predict in embedding space, not pixel space.\nThe key is how representational collapse is handled, which makes it viable for robotics and world modelling.\nIt is efficient across general pretraining tasks, with very few parameters and a single GPU.",
+    "tags": [
+      "world-models",
+      "jepa",
+      "representation-collapse",
+      "self-supervised-learning",
+      "latent-prediction",
+      "robotics",
+      "efficiency"
+    ],
+    "read": "2026-08-27"
+  },
+  {
+    "id": 8,
+    "title": "π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
+    "authors": "Physical Intelligence",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2604.15483",
+    "abstract": "A robotic foundation model designed to work across many scenarios out of the box, following varied language instructions in unseen settings and transferring to new robot bodies without extra training. Training is conditioned on diverse context in the prompt, including performance metadata and subgoal images, which lets it learn from demonstrations, imperfect autonomous data and non-robot data.",
+    "learnings": "Combining interconnected approaches (world models, broad pretraining and reinforcement learning) plays to the strengths of each.\nA broadly capable, separately trained model can supply subgoals that help solve tasks never seen before.\nThe resulting policy generalises well out of distribution.",
+    "tags": [
+      "robotics",
+      "foundation-models",
+      "generalist-policies",
+      "world-models",
+      "subgoals",
+      "reinforcement-learning",
+      "out-of-distribution-generalization"
+    ],
+    "read": "2026-08-13"
+  },
+  {
+    "id": 7,
+    "title": "HEPA: A Self-Supervised Horizon-Conditioned Event Predictive Architecture for Time Series",
+    "authors": "Petersen, Lombardi, Maggioni, Mazzoleni, Martelli, Petersen",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.11130",
+    "abstract": "Targets prediction of rare, costly-to-label events in multivariate time series. A causal Transformer encoder is pretrained with a joint-embedding predictive objective, where a horizon-conditioned predictor forecasts future representations, using only unlabelled data. The encoder is then frozen and only the predictor is finetuned for a target event. One fixed architecture beats strong baselines on most of 14 benchmarks with far fewer tuned parameters.",
+    "learnings": "Applying a general idea to a specific domain pays off when expert knowledge guides a mathematically rigorous design.\nPretraining a small encoder on broad tasks can beat much larger models, very efficiently.",
+    "tags": [
+      "time-series",
+      "jepa",
+      "self-supervised-learning",
+      "event-prediction",
+      "survival-analysis",
+      "representation-learning",
+      "efficiency"
+    ],
+    "read": "2026-08-07"
+  },
+  {
     "id": 3,
     "title": "CROMA: Remote Sensing Representations with Contrastive Radar-Optical Masked Autoencoders",
     "authors": "Fuller, Millard, Green",
