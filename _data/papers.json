@@ -1,5 +1,82 @@
 [
   {
+    "id": 3,
+    "title": "CROMA: Remote Sensing Representations with Contrastive Radar-Optical Masked Autoencoders",
+    "authors": "Fuller, Millard, Green",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2311.00566",
+    "abstract": "A self-supervised framework for remote sensing that combines contrastive and masked-reconstruction objectives across optical and radar imagery, jointly encoding both modalities. Two spatial attention biases let the models generalise to images much larger than those seen in training, and the approach beats the prior multispectral model on classification and segmentation benchmarks.",
+    "learnings": "Contrastive self-supervised learning extends well to remote sensing, especially with multimodal inputs.\nJointly encoding modalities is a smart way to train a representation, and it holds up under real-world constraints like missing sensor inputs.\nCareful inference-time handling is needed to get the best results.",
+    "tags": [
+      "remote-sensing",
+      "self-supervised-learning",
+      "contrastive-learning",
+      "masked-autoencoders",
+      "multimodal",
+      "sar",
+      "foundation-models"
+    ],
+    "read": "2026-03-04"
+  },
+  {
+    "id": 4,
+    "title": "GlobalGeoTree: A Multi-Granular Vision-Language Dataset for Global Tree Species Classification",
+    "authors": "Mu, Xiong, Wang, Shahzad, Essl, Kreft, van Kleunen, Zhu",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2505.12513",
+    "abstract": "A dataset of 6.3 million geolocated tree occurrences spanning thousands of species, each paired with Sentinel-2 time series and environmental variables. A CLIP-style vision-language baseline, GeoTreeCLIP, improves zero- and few-shot species classification over existing models.",
+    "learnings": "Building a dataset at this scale means trading away some label quality, especially in remote sensing.\nCombining and contrasting language and visual representations at scale can reveal unexpected model behaviours.",
+    "tags": [
+      "remote-sensing",
+      "datasets",
+      "vision-language",
+      "clip",
+      "tree-species",
+      "biodiversity",
+      "zero-shot",
+      "sentinel-2"
+    ],
+    "read": "2026-03-12"
+  },
+  {
+    "id": 5,
+    "title": "CHMv2: Improvements in Global Canopy Height Mapping using DINOv3",
+    "authors": "Brandt, Yi, Tolan, Li, Potapov, Ertel, Spore, Vo, Ramamonjisoa, Labatut, Bojanowski, Couprie",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2603.06382",
+    "abstract": "A meter-resolution global canopy height map from optical satellite imagery, produced by a DINOv3-based depth-estimation model trained on airborne laser scanning data. Gains over existing products come from a larger, more diverse training set, automated curation and registration, and a loss and sampling scheme suited to canopy height distributions. Validated against independent laser scans and GEDI and ICESat-2 observations.",
+    "learnings": "Careful data curation and sampling can turn a general-purpose vision encoder into a strong remote sensing model.\nCanopy height can be mapped from RGB imagery alone, and it works well under real-world constraints.",
+    "tags": [
+      "remote-sensing",
+      "canopy-height",
+      "foundation-models",
+      "dinov3",
+      "data-curation",
+      "depth-estimation",
+      "forestry"
+    ],
+    "read": "2026-03-24"
+  },
+  {
+    "id": 6,
+    "title": "Training Agents Inside of Scalable World Models",
+    "authors": "Hafner, Yan, Lillicrap",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2509.24527",
+    "abstract": "Dreamer 4 is an agent that learns control tasks by reinforcement learning inside a fast, accurate world model. It runs in real time on a single GPU, learns action conditioning from little labelled data on top of mostly unlabelled video, and is the first agent to obtain diamonds in Minecraft purely from offline data.",
+    "learnings": "After years of successful work, a new paradigm can be built on knowledge from earlier iterations and still be extremely efficient.\nAgents can learn to imagine and reason over long-horizon trajectories entirely inside a world model, trainable on a single GPU.",
+    "tags": [
+      "world-models",
+      "reinforcement-learning",
+      "dreamer",
+      "imagination-training",
+      "long-horizon",
+      "offline-rl",
+      "efficiency"
+    ],
+    "read": "2026-08-18"
+  },
+  {
     "id": 2,
     "title": "Don't Train the Model, Evolve the Harness",
     "authors": "Niklaus",
