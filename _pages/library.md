@@ -27,6 +27,7 @@ Memorable machine learning and AI research papers I've read, along with their ab
   .lib-body h4 { margin:.75em 0 .25em; font-size:.75em; text-transform:uppercase; letter-spacing:.05em; color:#7a8288; }
   .lib-body p { margin:0; white-space:pre-wrap; }
   @media (max-width:600px) { .lib-item summary { grid-template-columns:1fr; } .lib-body { margin-left:0; } }
+  #lib-legend i { display:inline-block; width:.7em; height:.7em; border-radius:50%; margin-right:.4em; }
   #lib-graph { border:1px solid #f2f3f3; border-radius:4px; height:520px; overflow:hidden; }
 </style>
 
@@ -43,7 +44,8 @@ Memorable machine learning and AI research papers I've read, along with their ab
 
 ## Map
 
-<p class="lib-meta">Papers and the topics they share. Drag, zoom, click a paper to open it or a topic to filter.</p>
+<p class="lib-meta">Each dot is a paper, coloured by area. Hover to see its topics, click to open it.</p>
+<div class="lib-meta" id="lib-legend" style="display:flex;flex-wrap:wrap;gap:.4em 1.2em;margin-bottom:.5em"></div>
 <div id="lib-graph"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/force-graph@1"></script>
@@ -89,18 +91,24 @@ Memorable machine learning and AI research papers I've read, along with their ab
   render();
   if (typeof ForceGraph === "undefined") return;
   const el = $("lib-graph");
-  const ink = getComputedStyle(document.body).color;
-  const accent = getComputedStyle(document.querySelector(".page__content a") || document.body).color;
   const faint = "#e0e0e0";
-  const tags = [...new Set(papers.flatMap(p => p.tags))];
-  const nodes = [
-    ...papers.map(p => ({ id: "p" + p.id, pid: p.id, type: "paper", label: p.title })),
-    ...tags.map(t => ({ id: "t" + t, tag: t, type: "tag", label: "#" + t, deg: papers.filter(p => p.tags.includes(t)).length })),
+  const AREAS = [
+    { name: "Remote sensing", color: "#2a9d6f", tags: ["remote-sensing","crop-yield","crop-type-classification","canopy-height","biodiversity","tree-species","agriculture","forestry","sentinel-2","sar"] },
+    { name: "World models & robotics", color: "#e07a2f", tags: ["world-models","robotics","reinforcement-learning","dreamer","subgoals","generalist-policies","imagination-training","offline-rl"] },
+    { name: "Time series", color: "#8e5cc2", tags: ["time-series","event-prediction","survival-analysis"] },
+    { name: "LLMs & agents", color: "#3b82c4", tags: ["llms","agents","harness-optimization","task-decomposition","fine-tuning","legal-ai"] },
   ];
-  const links = papers.flatMap(p => p.tags.map(t => ({ source: "p" + p.id, target: "t" + t })));
-  const on = n => n.type === "paper" ? state.shown.has(n.pid) : papers.some(p => state.shown.has(p.id) && p.tags.includes(n.tag));
-  let fitted = false, hover = null;
-  const near = n => hover && (n === hover || links.some(l => (l.source.id ?? l.source) === hover.id && (l.target.id ?? l.target) === n.id || (l.target.id ?? l.target) === hover.id && (l.source.id ?? l.source) === n.id));
+  const OTHER = { name: "Other", color: "#8a949a", tags: [] };
+  const areaOf = p => AREAS.map(a => [a, p.tags.filter(t => a.tags.includes(t)).length]).reduce((m, x) => x[1] > m[1] ? x : m, [OTHER, 0])[0];
+  $("lib-legend").innerHTML = [...new Set(papers.map(areaOf))].map(a => `<span><i style="background:${a.color}"></i>${esc(a.name)}</span>`).join("");
+  const nodes = papers.map(p => ({ id: p.id, area: areaOf(p), title: p.title, tags: p.tags }));
+  const links = [];
+  nodes.forEach((a, i) => nodes.slice(i + 1).forEach(b => {
+    const shared = a.tags.filter(t => b.tags.includes(t)).length;
+    if (shared >= 2 || (shared >= 1 && a.area === b.area)) links.push({ source: a.id, target: b.id });
+  }));
+  const on = n => state.shown.has(n.id);
+  let fitted = false;
   const graph = ForceGraph()(el)
     .width(el.clientWidth).height(el.clientHeight)
     .backgroundColor("rgba(0,0,0,0)")
@@ -108,30 +116,17 @@ Memorable machine learning and AI research papers I've read, along with their ab
     .autoPauseRedraw(false)
     .cooldownTicks(120)
     .linkColor(() => faint)
-    .nodeLabel(n => n.type === "paper" ? n.label : "")
-    .onNodeHover(n => { hover = n; el.style.cursor = n ? "pointer" : ""; })
-    .nodeCanvasObject((n, ctx, s) => {
-      const r = n.type === "paper" ? 5 : 2.5 + Math.min(n.deg, 6);
-      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
-      ctx.fillStyle = !on(n) ? faint : n.type === "paper" ? ink : accent;
-      ctx.fill();
-      if (near(n) || (n.type === "tag" ? n.deg >= 2 || s > 2.2 : s > 2.2)) {
-        const text = n.label.length > 32 ? n.label.slice(0, 30) + "…" : n.label;
-        ctx.font = `${11 / s}px sans-serif`;
-        ctx.textAlign = "center";
-        ctx.fillStyle = on(n) ? "#7a8288" : faint;
-        ctx.fillText(text, n.x, n.y + r + 11 / s);
-      }
-    })
-    .nodePointerAreaPaint((n, color, ctx) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(n.x, n.y, 8, 0, 2 * Math.PI); ctx.fill(); })
+    .nodeRelSize(6)
+    .nodeColor(n => on(n) ? n.area.color : faint)
+    .nodeLabel(n => `<div style="font:12px sans-serif;max-width:260px"><b>${esc(n.title)}</b><br><span style="color:${n.area.color}">${esc(n.area.name)}</span><br>${n.tags.map(t => "#" + esc(t)).join(" ")}</div>`)
+    .onNodeHover(n => { el.style.cursor = n ? "pointer" : ""; })
     .onNodeClick(n => {
-      if (n.type === "tag") return toggleTag(n.tag);
-      const d = $("lib-" + n.pid); if (!d) return;
+      const d = $("lib-" + n.id); if (!d) return;
       d.open = true; d.scrollIntoView({ behavior: "smooth", block: "center" });
     })
     .onEngineStop(() => { if (!fitted) { fitted = true; graph.zoomToFit(400, 40); } });
-  graph.d3Force("charge").strength(-450);
-  graph.d3Force("link").distance(70);
+  graph.d3Force("charge").strength(-250);
+  graph.d3Force("link").distance(50);
   addEventListener("resize", () => graph.width(el.clientWidth));
 })();
 </script>
